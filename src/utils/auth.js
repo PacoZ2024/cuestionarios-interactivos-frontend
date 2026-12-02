@@ -1,7 +1,7 @@
 const BASE_URL =
   import.meta.env.MODE === 'production'
-    ? 'http://localhost:3001'
-    : 'http://localhost:3001';
+    ? 'https://api.cuestionarios-interactivos.mooo.com'
+    : 'http://localhost:3000';
 
 export async function register(username, email, password) {
   return await fetch(`${BASE_URL}/signup`, {

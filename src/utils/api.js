@@ -73,8 +73,8 @@ class Api {
 const api = new Api({
   baseUrl:
     import.meta.env.MODE === 'production'
-      ? 'http://localhost:3001/'
-      : 'http://localhost:3001/',
+      ? 'https://api.cuestionarios-interactivos.mooo.com/'
+      : 'http://localhost:3000/',
   headers: {
     'Content-Type': 'application/json',
   },
