@@ -84,7 +84,11 @@ src/
 
 ![Pantalla de inicio de sesión](./screenshots/Inicio-de-sesión.jpg)
 
+### Pantalla de Preguntas con temporizador
+
 ![Vista de pregunta con temporizador](./screenshots/Pregunta-con-temporizador.jpg)
+
+### Pantalla de Resultados
 
 ![Podio de resultados](./screenshots/Tabla-de-posiciones.jpg)
 
