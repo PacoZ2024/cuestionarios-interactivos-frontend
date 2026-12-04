@@ -11,7 +11,8 @@
     "dev": "vite --open",
     "build": "vite build",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && scp -r ./dist/* pacosclub@cuestionarios-interactivos.mooo.com:/home/pacosclub/frontend"
   },
   "dependencies": {
     "react": "^19.2.0",
