@@ -28,6 +28,11 @@ class Api {
     };
   }
 
+  removeAuthorizationFromHeader() {
+    const { Authorization, ...restHeaders } = this._headers;
+    this._headers = restHeaders;
+  }
+
   saveQuiz(quiz) {
     return this._request('quizzes', 'POST', quiz);
   }

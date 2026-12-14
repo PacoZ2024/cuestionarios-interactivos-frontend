@@ -70,6 +70,7 @@ export default function App() {
   }
 
   function handleSignOut() {
+    api.removeAuthorizationFromHeader();
     removeTokenLocalStorage();
     setIsLoggedIn(false);
     setSavedQuizzes([]);
