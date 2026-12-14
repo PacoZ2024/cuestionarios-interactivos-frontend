@@ -126,7 +126,10 @@ export default function App() {
 
         {/* --- RUTAS DEL PROFESOR (HOST) --- */}
         {/* Pantalla de autenticación para el ingreso del profesor */}
-        <Route path='/login' element={<Login />} />
+        <Route
+          path='/login'
+          element={<Login onLoginSuccess={setIsLoggedIn} />}
+        />
 
         {/* Pantalla de registro para el profesor */}
         <Route path='/register' element={<Register />} />

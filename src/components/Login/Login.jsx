@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import * as auth from '../../utils/auth';
 import { api } from '../../utils/api';
 import { setTokenLocalStorage } from '../../utils/token';
 
-export default function Login() {
+export default function Login({ onLoginSuccess }) {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -12,6 +12,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   async function handleLogin({ email, password }) {
     if (!email || !password) {
@@ -26,8 +27,9 @@ export default function Login() {
             setLoading(false);
             api.addAuthorizationToHeader(data.token);
             setTokenLocalStorage(data.token);
+            onLoginSuccess(true);
             const redirectPath = location.state?.from?.pathname || '/dashboard';
-            navigate(redirectPath);
+            navigate(redirectPath, { replace: true });
             alert('¡Inicio de sesión correcto! Redirigiendo...');
           }, 1200);
         }
